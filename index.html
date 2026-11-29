@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew &amp; Bean | Concept project</title>
+  <meta name="description" content="Brew & Bean, café avec commande en ligne. Concept project : panier en JavaScript et commande envoyée par WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Brew &amp; Bean">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="12" ry="17" transform="rotate(25 24 26)" fill="currentColor"/><path d="M17 14c8 6 6 14 14 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Brew &amp; Bean</span>
+  </a>
+  <button class="cart-btn" id="open-cart" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.4 11H6.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Panier</span>
+    <b id="cart-count" aria-live="polite">0</b>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Ton café du matin, prêt quand tu arrives.</h1>
+      <p>Choisis tes boissons et tes viennoiseries, on prépare la commande et on te prévient sur WhatsApp.</p>
+      <a class="btn btn-ink" href="#menu">Commander</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 320 300">
+        <circle cx="160" cy="150" r="130" fill="var(--peach)"/>
+        <circle cx="250" cy="70" r="34" fill="var(--butter)"/>
+        <circle cx="62" cy="228" r="26" fill="var(--mint)"/>
+        <g class="steam" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round">
+          <path d="M130 78c-12 14 12 22 0 38"/><path d="M162 70c-12 14 12 22 0 38"/><path d="M194 78c-12 14 12 22 0 38"/>
+        </g>
+        <path d="M92 128h136v52a68 68 0 0 1-136 0z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M228 142h14a22 22 0 0 1 0 44h-20" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="160" cy="128" rx="68" ry="12" fill="#6b4a3a" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M60 262h200" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Le menu</h2>
+    <div class="chips" role="group" aria-label="Filtrer par catégorie" id="chips"></div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="how">
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li><b>Tu choisis</b><span>Ajoute tes articles et ajuste les quantités.</span></li>
+      <li><b>Tu envoies</b><span>Le récapitulatif s'écrit tout seul dans WhatsApp.</span></li>
+      <li><b>Tu passes</b><span>On confirme l'heure, tu récupères au comptoir.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><b>Brew &amp; Bean</b></p>
+  <p>Concept project : café fictif créé pour un portfolio.</p>
+</footer>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-title">Ton panier</h2>
+    <button type="button" class="icon-btn" id="close-cart" aria-label="Fermer le panier">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <p class="empty" id="empty">Ton panier est vide. Ajoute une boisson pour commencer.</p>
+    <ul class="lines" id="lines"></ul>
+  </div>
+
+  <form class="drawer-foot" id="order-form" novalidate>
+    <div class="total"><span>Total</span><strong id="total">0 MAD</strong></div>
+    <label>
+      <span>Ton prénom</span>
+      <input type="text" name="name" autocomplete="given-name" required>
+    </label>
+    <label>
+      <span>Heure de passage</span>
+      <select name="when">
+        <option>Dès que possible</option>
+        <option>Dans 15 minutes</option>
+        <option>Dans 30 minutes</option>
+        <option>Dans 1 heure</option>
+      </select>
+    </label>
+    <label>
+      <span>Précisions (optionnel)</span>
+      <textarea name="note" rows="2" placeholder="Sans sucre, lait d'avoine..."></textarea>
+    </label>
+    <p class="error" id="order-error" role="alert" hidden></p>
+    <button class="btn btn-ink" type="submit" id="send">Envoyer la commande sur WhatsApp</button>
+    <button class="link-btn" type="button" id="clear">Vider le panier</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
