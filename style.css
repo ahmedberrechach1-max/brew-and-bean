@@ -86,8 +86,8 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
   padding: 1rem; border-radius: var(--radius); border: 2px solid var(--ink);
   background: var(--tone, var(--peach));
 }
-.card .art { aspect-ratio: 5 / 3; border-radius: 14px; background: rgba(255,255,255,.6); display: grid; place-items: center; }
-.card .art svg { block-size: 86%; inline-size: auto; }
+.card .art { aspect-ratio: 5 / 3; border-radius: 14px; background: rgba(255,255,255,.6); overflow: hidden; }
+.card .art img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
 .card h3 { margin: .3rem 0 0; font-size: 1.2rem; font-weight: 700; }
 .card p { margin: 0; color: var(--ink-soft); font-size: .98rem; flex: 1; }
 .card .row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block-start: .4rem; }
@@ -170,3 +170,4 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
   .steam path, .cart-btn.bump, .drawer, .scrim { animation: none; }
   .toast { transition: none; }
 }
+
