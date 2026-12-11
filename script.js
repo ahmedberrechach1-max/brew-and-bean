@@ -1,8 +1,8 @@
 (() => {
   'use strict';
 
-  // Replace with the real number (international format, no + or spaces)
-  const WHATSAPP_NUMBER = '212600000000';
+  // Café WhatsApp number (international format, no + or spaces)
+  const WHATSAPP_NUMBER = '212694136313';
   const CURRENCY = 'MAD';
   const STORAGE_KEY = 'bb-cart-v1';
 
@@ -208,3 +208,4 @@
   renderGrid();
   renderCart();
 })();
+
