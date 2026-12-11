@@ -7,28 +7,21 @@
   const STORAGE_KEY = 'bb-cart-v1';
 
   const PRODUCTS = [
-    { id: 'espresso',  cat: 'Chaud',   name: 'Espresso',          desc: 'Court, intense, un seul shot.',                 price: 15, tone: '--peach',  art: 'cup',    color: '#6b4a3a' },
-    { id: 'cappuccino',cat: 'Chaud',   name: 'Cappuccino',        desc: 'Espresso, lait chaud, mousse épaisse.',         price: 25, tone: '--lilac',  art: 'cup',    color: '#b98a6a' },
-    { id: 'latte',     cat: 'Chaud',   name: 'Latte vanille',     desc: 'Doux et long, un trait de vanille.',            price: 28, tone: '--butter', art: 'cup',    color: '#d6b08c' },
-    { id: 'mint-tea',  cat: 'Chaud',   name: 'Thé à la menthe',   desc: 'Théière pour une personne, menthe fraîche.',    price: 18, tone: '--mint',   art: 'cup',    color: '#8fcf9d' },
-    { id: 'iced-latte',cat: 'Glacé',   name: 'Iced latte',        desc: 'Espresso sur glace, lait froid.',               price: 30, tone: '--mint',   art: 'iced',   color: '#c9a07a' },
-    { id: 'cold-brew', cat: 'Glacé',   name: 'Cold brew',         desc: 'Infusé 18 heures, sans amertume.',              price: 32, tone: '--rose',   art: 'iced',   color: '#5a3d31' },
-    { id: 'lemonade',  cat: 'Glacé',   name: 'Limonade menthe',   desc: 'Citron pressé, menthe, un peu de sucre.',       price: 24, tone: '--butter', art: 'iced',   color: '#f1de6b' },
-    { id: 'croissant', cat: 'Gourmand',name: 'Croissant beurre',  desc: 'Feuilleté, sorti du four à 7 h.',               price: 12, tone: '--rose',   art: 'croissant', color: '#e2a45b' },
-    { id: 'pain-choc', cat: 'Gourmand',name: 'Pain au chocolat',  desc: 'Deux barres de chocolat noir.',                 price: 14, tone: '--peach',  art: 'croissant', color: '#c98443' },
-    { id: 'cookie',    cat: 'Gourmand',name: 'Cookie pépites',    desc: 'Moelleux au centre, croquant autour.',          price: 15, tone: '--lilac',  art: 'cookie', color: '#c99565' },
-    { id: 'msemen',    cat: 'Gourmand',name: 'Msemen miel',       desc: 'Crêpe feuilletée, miel de fleurs.',             price: 16, tone: '--mint',   art: 'cookie', color: '#e8bd6a' }
+    { id: 'espresso',  cat: 'Chaud',   name: 'Espresso',          desc: 'Court, intense, un seul shot.',                 price: 15, tone: '--peach' },
+    { id: 'cappuccino',cat: 'Chaud',   name: 'Cappuccino',        desc: 'Espresso, lait chaud, mousse épaisse.',         price: 25, tone: '--lilac' },
+    { id: 'latte',     cat: 'Chaud',   name: 'Latte vanille',     desc: 'Doux et long, un trait de vanille.',            price: 28, tone: '--butter' },
+    { id: 'mint-tea',  cat: 'Chaud',   name: 'Thé à la menthe',   desc: 'Théière pour une personne, menthe fraîche.',    price: 18, tone: '--mint' },
+    { id: 'iced-latte',cat: 'Glacé',   name: 'Iced latte',        desc: 'Espresso sur glace, lait froid.',               price: 30, tone: '--mint' },
+    { id: 'cold-brew', cat: 'Glacé',   name: 'Cold brew',         desc: 'Infusé 18 heures, sans amertume.',              price: 32, tone: '--rose' },
+    { id: 'lemonade',  cat: 'Glacé',   name: 'Limonade menthe',   desc: 'Citron pressé, menthe, un peu de sucre.',       price: 24, tone: '--butter' },
+    { id: 'croissant', cat: 'Gourmand',name: 'Croissant beurre',  desc: 'Feuilleté, sorti du four à 7 h.',               price: 12, tone: '--rose' },
+    { id: 'pain-choc', cat: 'Gourmand',name: 'Pain au chocolat',  desc: 'Deux barres de chocolat noir.',                 price: 14, tone: '--peach' },
+    { id: 'cookie',    cat: 'Gourmand',name: 'Cookie pépites',    desc: 'Moelleux au centre, croquant autour.',          price: 15, tone: '--lilac' },
+    { id: 'msemen',    cat: 'Gourmand',name: 'Msemen miel',       desc: 'Crêpe feuilletée, miel de fleurs.',             price: 16, tone: '--mint' }
   ];
 
   const CATS = ['Tout', ...new Set(PRODUCTS.map((p) => p.cat))];
 
-  const INK = '#2a2650';
-  const ART = {
-    cup: (c) => `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M34 34h46v20a23 23 0 0 1-46 0z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M80 40h6a9 9 0 0 1 0 18h-8" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="57" cy="34" rx="23" ry="5" fill="${c}" stroke="${INK}" stroke-width="3.5"/><path d="M24 80h66" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M48 22c-4 5 4 7 0 12M62 20c-4 5 4 7 0 12" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`,
-    iced: (c) => `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M38 24h44l-5 52a6 6 0 0 1-6 5H49a6 6 0 0 1-6-5z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M41 40h38l-3 34a4 4 0 0 1-4 3H48a4 4 0 0 1-4-3z" fill="${c}"/><rect x="50" y="46" width="12" height="12" rx="3" fill="#fff" fill-opacity=".7" stroke="${INK}" stroke-width="2.5"/><rect x="62" y="56" width="11" height="11" rx="3" fill="#fff" fill-opacity=".7" stroke="${INK}" stroke-width="2.5"/><path d="M68 24l8-16" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M34 24h52" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
-    croissant: (c) => `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 62c0-26 20-40 46-40s46 14 46 40c-8 4-14-2-18-8-8 10-22 10-28 10s-20 0-28-10c-4 6-10 12-18 8z" fill="${c}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 28c-4 10-4 22 0 30M60 24v36M76 28c4 10 4 22 0 30" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></svg>`,
-    cookie: (c) => `<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="46" r="32" fill="${c}" stroke="${INK}" stroke-width="3.5"/><circle cx="48" cy="36" r="4.5" fill="#5a3d31"/><circle cx="70" cy="42" r="4.5" fill="#5a3d31"/><circle cx="54" cy="58" r="4.5" fill="#5a3d31"/><circle cx="74" cy="60" r="3.5" fill="#5a3d31"/><circle cx="40" cy="52" r="3.5" fill="#5a3d31"/></svg>`
-  };
 
   const $ = (s, el = document) => el.querySelector(s);
   const money = (n) => `${n} ${CURRENCY}`;
@@ -66,7 +59,7 @@
     const list = PRODUCTS.filter((p) => filter === 'Tout' || p.cat === filter);
     $('#grid').innerHTML = list.map((p) => `
       <li class="card" style="--tone: var(${p.tone})" data-card="${p.id}">
-        <div class="art">${ART[p.art](p.color)}</div>
+        <div class="art"><img src="images/menu/${p.id}.jpg" alt="${p.name}" width="900" height="540" loading="lazy" decoding="async"></div>
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         <div class="row"><span class="price">${money(p.price)}</span><span class="ctl">${controls(p)}</span></div>
