@@ -41,11 +41,13 @@
   </button>
 </header>
 
+<p class="notice" role="note"><b>Démo</b> Projet de démonstration pour un café fictif : aucune commande n'est réellement passée ni envoyée. Ce que tu saisis reste dans ton navigateur.</p>
+
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
       <h1>Ton café du matin, prêt quand tu arrives.</h1>
-      <p>Choisis tes boissons et tes viennoiseries, on prépare la commande et on te prévient sur WhatsApp.</p>
+      <p>Choisis tes boissons et tes viennoiseries : le panier calcule le total et le récapitulatif s'écrit tout seul.</p>
       <a class="btn btn-ink" href="#menu">Commander</a>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -75,7 +77,7 @@
     <ol>
       <li><b>Tu choisis</b><span>Ajoute tes articles et ajuste les quantités.</span></li>
       <li><b>Tu envoies</b><span>Le récapitulatif s'écrit tout seul dans WhatsApp.</span></li>
-      <li><b>Tu passes</b><span>On confirme l'heure, tu récupères au comptoir.</span></li>
+      <li><b>Démo</b><span>Rien n'est commandé : le message part vers l'auteur du site, pas vers un café.</span></li>
     </ol>
   </section>
 </main>
@@ -120,7 +122,8 @@
       <textarea name="note" rows="2" placeholder="Sans sucre, lait d'avoine..."></textarea>
     </label>
     <p class="error" id="order-error" role="alert" hidden></p>
-    <button class="btn btn-ink" type="submit" id="send">Envoyer la commande sur WhatsApp</button>
+    <p class="drawer-note">Démo : rien n'est commandé. Ce numéro est celui de l'auteur du site, pas d'un café.</p>
+    <button class="btn btn-ink" type="submit" id="send">Me contacter sur WhatsApp</button>
     <button class="link-btn" type="button" id="clear">Vider le panier</button>
   </form>
 </aside>

@@ -138,6 +138,15 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
 .line .amount { font-weight: 700; text-align: end; }
 .line .stepper { justify-self: start; }
 .line .rm { justify-self: end; font: inherit; font-size: .9rem; color: var(--ink-soft); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+/* demo notice */
+.notice {
+  margin: 0; padding: .65rem clamp(1rem, 4vw, 3rem);
+  background: var(--butter); color: var(--ink);
+  font-size: .88rem; line-height: 1.45; border-block-end: 2px solid var(--ink);
+}
+.notice b { text-transform: uppercase; letter-spacing: .08em; margin-inline-end: .45rem; }
+.drawer-note { margin: 0 0 .2rem; font-size: .82rem; color: var(--ink-soft); line-height: 1.4; }
+
 .drawer-foot { display: grid; gap: .8rem; padding: 1rem 1.2rem 1.2rem; border-block-start: 2px solid var(--ink); background: #fff; }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; }
 .total strong { font-family: var(--font-display); font-weight: 400; font-size: 1.8rem; }

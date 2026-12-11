@@ -184,7 +184,7 @@
 
     const lines = Object.entries(cart).map(([id, q]) => `• ${q} × ${byId[id].name} (${money(byId[id].price * q)})`);
     const text = [
-      'Bonjour Brew & Bean, je voudrais passer commande :',
+      'Bonjour, je viens de tester la démo Brew & Bean. Commande simulée :',
       '',
       ...lines,
       '',
